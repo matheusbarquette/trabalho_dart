@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dart pub:*)",
+      "Bash(dart analyze:*)",
+      "Bash(dart run:*)",
+      "Bash(curl -s -X POST http://localhost:8080/produtos -H \"Content-Type: application/json\" -d '{\"nome\":\"Caneta\",\"preco\":2.50,\"estoque\":200}')",
+      "Bash(curl -s http://localhost:8080/produtos)",
+      "Bash(curl -s -X DELETE http://localhost:8080/produtos/1 -w \" → status %{http_code}\")",
+      "Bash(pkill -f \"dart run bin/server.dart\")",
+      "Bash(curl -s http://localhost:8080/produtos/1)",
+      "Bash(curl -s http://localhost:8080/produtos/99)",
+      "Bash(curl -s http://localhost:8080/produtos/abc)",
+      "Bash(curl -s -X POST http://localhost:8080/produtos -H \"Content-Type: application/json\" -d '{\"nome\":\"\"}')",
+      "Bash(curl -s -o /dev/null -w \"status %{http_code}\" -X DELETE http://localhost:8080/produtos/1)"
+    ]
+  }
+}

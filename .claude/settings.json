@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pkill -f \"dart\")",
+      "Bash(netstat -ano)",
+      "Bash(taskkill /F /PID 17416)"
+    ]
+  }
+}

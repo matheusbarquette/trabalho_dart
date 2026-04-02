@@ -1,0 +1,101 @@
+{
+  "info": {
+    "name": "Produtos API",
+    "_postman_id": "dart-shelf-produtos-api",
+    "description": "API REST de Produtos em Dart/Shelf.\nAutenticação via Bearer Token em todas as rotas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8080", "type": "string" },
+    { "key": "token", "value": "minha-api-token-secreta", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Produtos",
+      "description": "Operações CRUD sobre a entidade Produto.",
+      "item": [
+        {
+          "name": "Listar todos",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/produtos", "host": ["{{base_url}}"], "path": ["produtos"] },
+            "description": "Retorna todos os produtos cadastrados em memória.\n\nStatus: 200 OK"
+          }
+        },
+        {
+          "name": "Buscar por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/produtos/1", "host": ["{{base_url}}"], "path": ["produtos", "1"] },
+            "description": "Retorna um produto pelo ID informado na URL.\n\nStatus: 200 OK | 404 Not Found"
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Caderno Universitário\",\n  \"preco\": 12.90,\n  \"estoque\": 100\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/produtos", "host": ["{{base_url}}"], "path": ["produtos"] },
+            "description": "Cria um novo produto. O ID é gerado automaticamente.\n\nCampos obrigatórios: nome (string), preco (número), estoque (inteiro)\n\nStatus: 201 Created | 400 Bad Request | 401 Unauthorized"
+          }
+        },
+        {
+          "name": "Atualizar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Caderno A4 Capa Dura\",\n  \"preco\": 18.50,\n  \"estoque\": 80\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/produtos/1", "host": ["{{base_url}}"], "path": ["produtos", "1"] },
+            "description": "Atualiza todos os campos de um produto existente. O ID é preservado.\n\nStatus: 200 OK | 400 Bad Request | 401 Unauthorized | 404 Not Found"
+          }
+        },
+        {
+          "name": "Remover",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/produtos/1", "host": ["{{base_url}}"], "path": ["produtos", "1"] },
+            "description": "Remove um produto pelo ID. Não retorna body.\n\nStatus: 204 No Content | 401 Unauthorized | 404 Not Found"
+          }
+        },
+        {
+          "name": "Sem token (401)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/produtos", "host": ["{{base_url}}"], "path": ["produtos"] },
+            "description": "Exemplo de requisição sem o header Authorization.\nDeve retornar 401 Unauthorized."
+          }
+        }
+      ]
+    }
+  ]
+}
